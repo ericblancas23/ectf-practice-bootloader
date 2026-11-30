@@ -79,11 +79,11 @@ FORCE:
 ROLLBACK = 0x08010000
 
 dump-floor: | build
-> st-flash read build/rollback.bin $(ROLLBACK) 0x800
-> xxd build/rollback.bin | head -n 4
+> st-flash read build/rollback.bin $(ROLLBACK) 0x1000
+> xxd build/rollback.bin | grep -v "ffff ffff ffff ffff ffff ffff ffff ffff" || true
 
 reset-floor:
-> openocd -f board/st_nucleo_l4.cfg -c "init; reset halt; flash erase_address $(ROLLBACK) 0x800; reset halt; shutdown"
+> openocd -f board/st_nucleo_l4.cfg -c "init; reset halt; flash erase_address $(ROLLBACK) 0x1000; reset halt; shutdown"
 
 .PHONY: dump-floor reset-floor
 
